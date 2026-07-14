@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page</title>
+    <style>
+        /* CSS: Reset e Variáveis */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        :root {
+            --primary: #2563eb;
+            --dark: #1e293b;
+            --light: #f8fafc;
+        }
+
+        /* Estilização Geral */
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        header {
+            background: white;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        nav a {
+            margin-left: 15px;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: bold;
+        }
+        section {
+            padding: 60px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Responsividade (Flexbox/Grid) */
+        .hero {
+            text-align: center;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            padding: 80px 20px;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        /* Tabela Estilizada */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            text-align: left;
+        }
+        th {
+            background-color: var(--primary);
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f1f5f9;
+        }
+
+        /* Formulário */
+        form {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        input {
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            width: 100%;
+        }
+        button {
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #1d4ed8;
+        }
+        .error {
+            color: #ef4444;
+            font-size: 0.85rem;
+            margin-top: -10px;
+            display: none;
+        }
+
+        /* Responsividade para Telas Maiores */
+        @media (min-width: 768px) {
+            .grid-2 {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h2>Logo</h2>
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#tabela">Preços</a>
+            <a href="#contato">Contato</a>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <h1>Sua Nova Solução Digital</h1>
+        <p>Acelere seus resultados com nossa plataforma integrada.</p>
+    </section>
+
+    <div class="container">
+        <section id="tabela">
+            <h2>Nossos Planos</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Plano</th>
+                        <th>Benefícios</th>
+                        <th>Preço</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Básico</td>
+                        <td>Acesso a 3 recursos</td>
+                        <td>R$ 29/mês</td>
+                    </tr>
+                    <tr>
+                        <td>Pro</td>
+                        <td>Recursos ilimitados</td>
+                        <td>R$ 79/mês</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="contato" class="grid-2">
+            <div>
+                <h2>Entre em Contato</h2>
+                <p>Preencha os campos ao lado para receber uma demonstração gratuita de nossa equipe.</p>
+            </div>
+            
+            <form id="meuFormulario" onsubmit="validarFormulario(event)">
+                <div>
+                    <input type="text" id="nome" placeholder="Seu Nome">
+                    <div id="erroNome" class="error">Por favor, insira seu nome.</div>
+                </div>
+                <div>
+                    <input type="email" id="email" placeholder="Seu E-mail">
+                    <div id="erroEmail" class="error">Por favor, insira um e-mail válido.</div>
+                </div>
+                <button type="submit">Enviar</button>
+            </form>
+        </section>
+    </div>
+
+    <script>
+        // Validação de Formulário
+        function validarFormulario(event) {
+            event.preventDefault();
+            
+            const nome = document.getElementById('nome').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const erroNome = document.getElementById('erroNome');
+            const erroEmail = document.getElementById('erroEmail');
+            
+            let valido = true;
+
+            if (nome === "") {
+                erroNome.style.display = "block";
+                valido = false;
+            } else {
+                erroNome.style.display = "none";
+            }
+
+            if (!email.includes('@') || email === "") {
+                erroEmail.style.display = "block";
+                valido = false;
+            } else {
+                erroEmail.style.display = "none";
+            }
+
+            if (valido) {
+                alert("Formulário enviado com sucesso!");
+                document.getElementById('meuFormulario').reset();
+            }
+        }
+
+        // Navegação suave por Hiperlink
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                document.querySelector(targetId).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
